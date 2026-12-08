@@ -15,6 +15,7 @@ const categorySchema = new mongoose.Schema(
         "Online Consultation",
         "Surgery",
         "Order Medicines",
+        "Alternative Medicine",
         "Lab Test",
         "Pet Care",
       ],
@@ -56,7 +57,7 @@ const categorySchema = new mongoose.Schema(
 );
 
 // ✅ AUTO SLUG GENERATE
-categorySchema.pre("save", function (next) {
+categorySchema.pre("save", function () {
   if (this.isModified("title")) {
     this.slug = this.title
       .toLowerCase()
@@ -64,8 +65,6 @@ categorySchema.pre("save", function (next) {
       .replace(/\s+/g, "-")
       .replace(/[^\w-]+/g, "");
   }
-
-  
 });
 
 module.exports = mongoose.model("Category", categorySchema);

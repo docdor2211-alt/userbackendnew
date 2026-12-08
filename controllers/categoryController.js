@@ -106,6 +106,7 @@ exports.getCategories = async (req, res) => {
       "Online Consultation",
       "Surgery",
       "Order Medicines",
+      "Alternative Medicine",
       "Lab Test",
       "Pet Care",
     ];
